@@ -12,26 +12,28 @@
 
 ## 应用截图
 
-![聊天页](Resources\聊天页.png)
+![聊天页](Resources/聊天页.png "LLM Agent聊天界面")
 
 ## 功能
 
 ### 支持的模型
 - **OpenAI**: GPT-3.5, GPT-4系列
+- **Azure OpenAI**: 企业级OpenAI服务
 - **Anthropic**: Claude系列
 - **Google**: Gemini系列
-- **百度**: 文心一言
-- **智谱AI**: GLM系列
-- **其他兼容服务**: 支持OpenAI格式兼容的服务(如DeepSeek等)
+- **百度**: 文心一言（通过OpenAI兼容接口和自定义API地址接入）
+- **智谱AI**: GLM系列（通过OpenAI兼容接口和自定义API地址接入）
+- **SiliconFlow**: Claude、Yi-Large、Mistral等（通过OpenAI兼容接口和自定义API地址接入）
+- **其他兼容服务**: 支持OpenAI格式兼容的服务(如DeepSeek等)，需配置自定义API地址
 
 ### 主要功能
 - **流式响应**: 实时显示模型生成内容（打字机效果）
 - **系统Prompt**: 自定义System Prompt指导模型回答风格和角色
 - **多轮对话**: 自动保存对话历史，保持对话连贯性
-- **会话管理**: 支持新建、切换、保存、导入和清空会话
+- **会话管理**: 支持新建、切换、删除和清空会话
 - **提示词库**: 管理和使用预设提示词模板，快速应用到对话中
-- **用户登录**: 支持用户账号登录和权限管理
-- **AIWeb浏览**: 访问AI模型提供商的网页界面和资源
+- **多用户支持**: 支持多用户登录，聊天历史按用户隔离
+- **AIWeb浏览**: 访问AI模型提供商的网页界面和资源，支持账号密码管理
 - **渠道设置**: 配置不同AI服务提供商的接入参数
 - **个性化设置**: 调整应用全局设置和个性化选项
 - **API配置**: 支持自定义API密钥和服务器地址
@@ -69,11 +71,9 @@ llm-agent/
 │   ├── Utils/          # 工具类
 │   ├── Extensions/     # 扩展方法
 │   └── Exceptions/     # 自定义异常类
-│   └── Adapters/       # 适配器
 ├── Docs/               # 项目文档
 │   ├── .vitepress/     # VitePress配置
 │   ├── architecture/   # 架构文档
-│   ├── api/            # API文档
 │   ├── guide/          # 使用指南
 │   └── public/         # 静态资源
 │       └── images/     # 图片资源
@@ -123,7 +123,7 @@ llm-agent/
    dotnet run
    ```
 
-3. 编译后的文件位于 `bin/Release/net8.0/` 目录中
+3. 编译后的文件位于 `bin/Release/net8.0-windows/` 目录中
 
 ### 基本使用
 
@@ -147,7 +147,7 @@ llm-agent/
 ### 注意事项
 
 - 各LLM服务商可能对API调用有频率和用量限制
-- API密钥保存在本地内存中，应用关闭后不会保留
+- API密钥保存在本地数据库中，确保数据安全
 - 中国用户访问海外API可能需要适当的网络环境
 
 ### 开发环境搭建
@@ -158,6 +158,46 @@ llm-agent/
 4. 使用Visual Studio打开解决方案文件 `llm-agent.sln`
 5. 恢复NuGet包
 6. 编译并运行项目
+
+## 常见问题
+
+### 如何添加新的API提供商？
+
+请参阅[使用指南](https://rbetree.github.io/llm-agent/guide/usage.html#添加api提供商)章节。
+
+### 如何备份我的聊天历史？
+
+聊天历史存储在本地SQLite数据库中。我们正在开发导出和备份功能，详情请查看[技术设计概述](https://rbetree.github.io/llm-agent/architecture/)。
+
+### 应用支持哪些模型？
+
+- **OpenAI**: GPT-4、GPT-4 Turbo、GPT-4o、GPT-3.5 Turbo、GPT-4 Vision Preview等
+- **Azure OpenAI**: 企业级OpenAI服务的所有模型
+- **Anthropic**: Claude 3 Opus、Claude 3 Sonnet、Claude 3 Haiku等
+- **Google**: Gemini 1.5 Pro、Gemini 1.5 Flash、Gemini 1.0 Pro等
+- **兼容OpenAI格式的服务**: 如智谱AI（GLM-4、GLM-4-Flash等）、SiliconFlow（Claude 3系列、Yi-Large、Mistral等）、DeepSeek等
+
+### 应用的系统要求是什么？
+
+- 操作系统: Windows 10/11
+- .NET 8.0 Runtime
+- WebView2 Runtime (用于内置浏览器功能)
+- 网络连接: 需要稳定的互联网连接访问API服务
+
+## 贡献指南
+
+欢迎参与贡献LLM Agent项目！您可以通过以下方式参与：
+
+1. **提交Issue**: 报告bug或提出新功能建议
+2. **提交Pull Request**: 改进代码或文档
+3. **完善文档**: 帮助改进项目文档
+4. **分享使用体验**: 在社区中分享您的使用经验和建议
+
+贡献前请先查看我们的[项目结构文档](https://rbetree.github.io/llm-agent/architecture/structure.html)，了解项目的设计理念和代码规范。
+
+## 更新日志
+
+查看[更新日志](https://github.com/rbetree/llm-agent/releases)了解项目的版本历史和最新变更。
 
 ## 许可证
 
