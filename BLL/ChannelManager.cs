@@ -550,7 +550,8 @@ namespace llm_agent.BLL
                 {
                     Name = "测试",
                     ProviderType = ProviderType.OpenAI,
-                    ApiKey = "sk-tgamwxumswqrsfkzknwscaeqvbzqamkbosxghpbcjhlaxjqt",
+                    // 不在代码中内置密钥，默认渠道的API密钥由用户填写
+                    ApiKey = "",
                     ApiHost = "https://api.siliconflow.cn/v1",
                     IsEnabled = true,
                     UseStreamResponse = true,

@@ -1,4 +1,5 @@
 using System;
+using System.Security.Cryptography;
 using System.Windows.Forms;
 using llm_agent.UI.Forms;
 using llm_agent.BLL;
@@ -66,14 +67,36 @@ namespace llm_agent.Common
                 // 创建用户服务
                 var userService = new UserService();
 
-                // 确保管理员账号存在
-                userService.EnsureAdminExists("admin", "admin9");
+                const string adminUsername = "admin";
+
+                // 已有管理员账号时保留原密码，避免影响后续登录
+                if (userService.GetUserByUsername(adminUsername) != null)
+                {
+                    return;
+                }
+
+                // 首次启动时生成随机初始密码，不在代码中内置固定口令
+                string adminPassword = GenerateRandomPassword();
+                userService.EnsureAdminExists(adminUsername, adminPassword);
+
+                string message = $"首次启动已创建管理员账号。\r\n用户名: {adminUsername}\r\n初始密码: {adminPassword}\r\n登录后请及时修改密码。";
+                Console.WriteLine(message);
+                MessageBox.Show(message, "管理员账号", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
                 Console.Error.WriteLine($"初始化管理员账号时出错: {ex.Message}");
                 MessageBox.Show($"初始化管理员账号时出错: {ex.Message}", "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        /// <summary>
+        /// 生成随机初始密码
+        /// </summary>
+        private static string GenerateRandomPassword()
+        {
+            // 使用加密安全的随机数生成 16 位十六进制密码
+            return Convert.ToHexString(RandomNumberGenerator.GetBytes(8));
         }
 
         /// <summary>
